@@ -3,7 +3,7 @@ const router= express.Router();
 const { swaggerUi, specs } = require("./swagger");
 
 
-router.get(
+router.use(
   "/",
   swaggerUi.serve,
   swaggerUi.setup(specs, {

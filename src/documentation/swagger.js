@@ -195,7 +195,7 @@ const options = {
       },
     ],
   },
-  apis: ['./src/routes/*.js', './src/controllers/*.js'], 
+  apis: ['./src/documentation/*.documentation.js'],
 };
 
 const specs = swaggerJsdoc(options);
