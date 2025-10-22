@@ -18,75 +18,41 @@
  *           schema:
  *             type: object
  *             required:
- *               - firstName
- *               - lastName
  *               - email
- *               - password
  *             properties:
- *               firstName:
- *                 type: string
- *                 maxLength: 45
- *                 example: John
- *                 description: User's first name
- *               lastName:
- *                 type: string
- *                 maxLength: 45
- *                 example: Doe
- *                 description: User's last name
  *               email:
  *                 type: string
  *                 format: email
+ *                 maxLength: 255
  *                 example: john.doe@example.com
  *                 description: User's email address
- *               password:
- *                 type: string
- *                 format: password
- *                 minLength: 8
- *                 example: SecurePass123!
- *                 description: User's password (min 8 characters, must include uppercase, lowercase, number, and special character)
  *     responses:
  *       201:
- *         description: User registered successfully. Verification email sent.
+ *         description: Registration successful. Verification code sent to email.
  *         content:
  *           application/json:
  *             schema:
- *               $ref: '#/components/schemas/Success'
- *             example:
- *               status: success
- *               message: Registration successful. Please check your email to verify your account.
- *               data:
- *                 user:
- *                   user_id: 1
- *                   first_name: John
- *                   last_name: Doe
- *                   email: john.doe@example.com
- *                   is_verified: false
- *                   is_onboarded: false
- *       400:
- *         description: Validation error or invalid input
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/Error'
- *       409:
- *         description: Email already exists
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/Error'
+ *               type: object
+ *               properties:
+ *                 statusCode:
+ *                   type: integer
+ *                   example: 201
+ *                 message:
+ *                   type: string
+ *                   example: Registration successful. Please check your email for verification code.
+ *                 data:
+ *                   type: object
+ *       401:
+ *         description: User with this email already exists
  *       429:
  *         description: Too many requests. Rate limit exceeded.
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/Error'
  */
 
 /**
  * @swagger
  * /api/auth/verify-email:
  *   post:
- *     summary: Verify user email address
+ *     summary: Verify user email with 6-digit code
  *     tags: [Authentication]
  *     requestBody:
  *       required: true
@@ -95,42 +61,36 @@
  *           schema:
  *             type: object
  *             required:
- *               - token
+ *               - email
+ *               - code
  *             properties:
- *               token:
+ *               email:
  *                 type: string
- *                 description: Email verification token received via email
- *                 example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+ *                 format: email
+ *                 maxLength: 255
+ *                 example: john.doe@example.com
+ *                 description: User's email address
+ *               code:
+ *                 type: string
+ *                 pattern: '^[0-9]{6}$'
+ *                 example: "123456"
+ *                 description: 6-digit verification code received via email
  *     responses:
  *       200:
  *         description: Email verified successfully
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/Success'
- *             example:
- *               status: success
- *               message: Email verified successfully. You can now log in.
- *               data: null
  *       400:
- *         description: Invalid or expired token
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/Error'
- *       429:
- *         description: Too many requests
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/Error'
+ *         description: Email already verified, invalid code, or code expired
+ *       404:
+ *         description: User not found
+ *       500:
+ *         description: Email verification failed
  */
 
 /**
  * @swagger
  * /api/auth/resend-verification:
  *   post:
- *     summary: Resend email verification link
+ *     summary: Resend verification code to email
  *     tags: [Authentication]
  *     requestBody:
  *       required: true
@@ -145,30 +105,16 @@
  *                 type: string
  *                 format: email
  *                 example: john.doe@example.com
- *                 description: Email address to resend verification link
+ *                 description: Email address to resend verification code
  *     responses:
  *       200:
- *         description: Verification email sent successfully
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/Success'
- *             example:
- *               status: success
- *               message: Verification email sent successfully.
- *               data: null
+ *         description: New verification code sent successfully
  *       400:
- *         description: Email already verified or user not found
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/Error'
- *       429:
- *         description: Too many requests
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/Error'
+ *         description: Email already verified
+ *       404:
+ *         description: User not found
+ *       500:
+ *         description: Failed to resend verification code
  */
 
 /**
@@ -194,54 +140,26 @@
  *                 description: User's email address
  *               password:
  *                 type: string
- *                 format: password
+ *                 minLength: 1
+ *                 maxLength: 128
  *                 example: SecurePass123!
  *                 description: User's password
  *     responses:
  *       200:
  *         description: Login successful
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/AuthResponse'
- *             example:
- *               status: success
- *               message: Login successful
- *               data:
- *                 authenticated: true
- *                 token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
- *                 user:
- *                   user_id: 1
- *                   first_name: John
- *                   last_name: Doe
- *                   email: john.doe@example.com
- *                   is_verified: true
- *                   is_onboarded: true
- *       400:
- *         description: Invalid credentials or email not verified
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/Error'
  *       401:
- *         description: Unauthorized - Invalid email or password
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/Error'
- *       429:
- *         description: Too many requests
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/Error'
+ *         description: Invalid Email or Password / Invalid credentials
+ *       403:
+ *         description: Please verify your email before logging in
+ *       500:
+ *         description: Login failed
  */
 
 /**
  * @swagger
  * /api/auth/forgot-password:
  *   post:
- *     summary: Request password reset
+ *     summary: Request password reset code
  *     tags: [Authentication]
  *     requestBody:
  *       required: true
@@ -259,34 +177,20 @@
  *                 description: Email address for password reset
  *     responses:
  *       200:
- *         description: Password reset email sent successfully
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/Success'
- *             example:
- *               status: success
- *               message: Password reset email sent successfully.
- *               data: null
+ *         description: Password reset code sent to inbox
  *       400:
- *         description: User not found
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/Error'
+ *         description: User Not Found
  *       429:
- *         description: Too many requests. Rate limit exceeded (3 attempts per hour).
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/Error'
+ *         description: Too many requests
+ *       500:
+ *         description: Password Reset Request Failed
  */
 
 /**
  * @swagger
  * /api/auth/reset-password:
  *   post:
- *     summary: Reset password with token
+ *     summary: Reset password with verification code
  *     tags: [Authentication]
  *     requestBody:
  *       required: true
@@ -296,41 +200,28 @@
  *             type: object
  *             required:
  *               - token
- *               - newPassword
+ *               - new_password
  *             properties:
  *               token:
  *                 type: string
- *                 description: Password reset token received via email
- *                 example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
- *               newPassword:
+ *                 example: "123456"
+ *                 description: Password reset code received via email
+ *               new_password:
  *                 type: string
- *                 format: password
  *                 minLength: 8
+ *                 maxLength: 128
+ *                 pattern: '^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&]).+$'
  *                 example: NewSecurePass123!
- *                 description: New password (min 8 characters, must include uppercase, lowercase, number, and special character)
+ *                 description: New password (must include uppercase, lowercase, number, special character)
  *     responses:
  *       200:
  *         description: Password reset successfully
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/Success'
- *             example:
- *               status: success
- *               message: Password reset successfully. You can now login with your new password.
- *               data: null
- *       400:
- *         description: Invalid or expired token
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/Error'
+ *       401:
+ *         description: Invalid or expired password reset code
  *       429:
  *         description: Too many requests
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/Error'
+ *       500:
+ *         description: Password Reset Failed
  */
 
 /**
@@ -339,8 +230,13 @@
  *   patch:
  *     summary: Change password (authenticated users)
  *     tags: [Authentication]
- *     security:
- *       - bearerAuth: []
+ *     parameters:
+ *       - in: header
+ *         name: x-auth-token
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: JWT authentication token used for verifying authenticated users
  *     requestBody:
  *       required: true
  *       content:
@@ -348,41 +244,27 @@
  *           schema:
  *             type: object
  *             required:
- *               - currentPassword
- *               - newPassword
+ *               - current_password
+ *               - new_password
  *             properties:
- *               currentPassword:
+ *               current_password:
  *                 type: string
- *                 format: password
  *                 example: OldSecurePass123!
  *                 description: Current password
- *               newPassword:
+ *               new_password:
  *                 type: string
- *                 format: password
  *                 minLength: 8
+ *                 maxLength: 128
+ *                 pattern: '^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&]).+$'
  *                 example: NewSecurePass123!
- *                 description: New password (min 8 characters, must include uppercase, lowercase, number, and special character)
+ *                 description: New password (must include uppercase, lowercase, number, special character)
  *     responses:
  *       200:
  *         description: Password changed successfully
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/Success'
- *             example:
- *               status: success
- *               message: Password changed successfully.
- *               data: null
- *       400:
- *         description: Validation error or current password is incorrect
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/Error'
  *       401:
- *         description: Unauthorized - Invalid or missing token
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/Error'
+ *         description: Your current password is invalid / Unauthorized
+ *       404:
+ *         description: User not found
+ *       500:
+ *         description: Password Update Failed
  */
