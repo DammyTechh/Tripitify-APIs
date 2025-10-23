@@ -1,40 +1,114 @@
+const joi = require("joi");
+
 module.exports = {
-  userTypeSchema: joi.object({
-    userTypeId: joi.number().integer().min(1).max(3).required().messages({
-      "number.min": "User type ID must be between 1 and 3",
-      "number.max": "User type ID must be between 1 and 3",
-    }),
-  }),
-  interestsSchema: joi.object({
-    interestIds: joi
-      .array()
-      .items(joi.number().integer().min(1))
-      .min(1)
-      .max(10)
-      .unique()
-      .required()
-      .messages({
-        "array.min": "At least one interest must be selected",
-        "array.max": "Cannot select more than 10 interests",
-        "array.unique": "Duplicate interests are not allowed",
+  createTripSchema: () => {
+    return joi.object({
+      trip_name: joi.string().max(100).optional().allow("").messages({
+        "string.max": "Trip name cannot exceed 100 characters",
       }),
-    travelPreferencesSchema: joi.object({
-      travelFrequency: joi
-        .string()
-        .valid("Once a year", "2 - 3 times per year", "Weekly", "Monthly")
-        .required()
-        .messages({
-          "any.only":
-            "Travel frequency must be one of: Once a year, 2 - 3 times per year, Weekly, Monthly",
-        }),
-      budgetRange: joi
-        .string()
-        .valid("Under $500", "$500 - $1500", "$1500 - $3000", "Above $3000")
-        .required()
-        .messages({
-          "any.only":
-            "Budget range must be one of: Under $500, $500 - $1500, $1500 - $3000, Above $3000",
-        }),
-    }),
-  }),
+      trip_destination: joi.string().max(100).optional().allow("").messages({
+        "string.max": "Trip destination cannot exceed 100 characters",
+      }),
+      trip_start_date: joi.date().optional().messages({
+        "date.base": "Invalid start date format",
+      }),
+      trip_end_date: joi.date().min(joi.ref("trip_start_date")).optional().messages({
+        "date.base": "Invalid end date format",
+        "date.min": "End date must be after start date",
+      }),
+      trip_amount: joi.number().min(0).optional().messages({
+        "number.min": "Trip amount cannot be negative",
+      }),
+      travel_style_id: joi.string().uuid().optional().messages({
+        "string.guid": "Invalid travel style ID",
+      }),
+      location_id: joi.string().uuid().optional().messages({
+        "string.guid": "Invalid location ID",
+      }),
+      trip_frequency_id: joi.string().uuid().optional().messages({
+        "string.guid": "Invalid trip frequency ID",
+      }),
+      traveller_type_id: joi.string().uuid().optional().messages({
+        "string.guid": "Invalid traveller type ID",
+      }),
+      trip_status_id: joi.string().uuid().optional().messages({
+        "string.guid": "Invalid trip status ID",
+      }),
+      trip_transportation_mode_id: joi.string().uuid().optional().messages({
+        "string.guid": "Invalid transportation mode ID",
+      }),
+    });
+  },
+
+  updateTripSchema: () => {
+    return joi.object({
+      trip_name: joi.string().max(100).optional().allow("").messages({
+        "string.max": "Trip name cannot exceed 100 characters",
+      }),
+      trip_destination: joi.string().max(100).optional().allow("").messages({
+        "string.max": "Trip destination cannot exceed 100 characters",
+      }),
+      trip_start_date: joi.date().optional().messages({
+        "date.base": "Invalid start date format",
+      }),
+      trip_end_date: joi.date().optional().messages({
+        "date.base": "Invalid end date format",
+      }),
+      trip_amount: joi.number().min(0).optional().messages({
+        "number.min": "Trip amount cannot be negative",
+      }),
+      trip_review_text: joi.string().max(255).optional().allow("").messages({
+        "string.max": "Review text cannot exceed 255 characters",
+      }),
+      trip_review_star_number: joi.number().integer().min(1).max(5).optional().messages({
+        "number.min": "Rating must be between 1 and 5",
+        "number.max": "Rating must be between 1 and 5",
+      }),
+      travel_style_id: joi.string().uuid().optional().messages({
+        "string.guid": "Invalid travel style ID",
+      }),
+      location_id: joi.string().uuid().optional().messages({
+        "string.guid": "Invalid location ID",
+      }),
+      trip_frequency_id: joi.string().uuid().optional().messages({
+        "string.guid": "Invalid trip frequency ID",
+      }),
+      traveller_type_id: joi.string().uuid().optional().messages({
+        "string.guid": "Invalid traveller type ID",
+      }),
+      trip_status_id: joi.string().uuid().optional().messages({
+        "string.guid": "Invalid trip status ID",
+      }),
+      trip_transportation_mode_id: joi.string().uuid().optional().messages({
+        "string.guid": "Invalid transportation mode ID",
+      }),
+    });
+  },
+
+  tripIdSchema: () => {
+    return joi.object({
+      id: joi.string().uuid().required().messages({
+        "string.guid": "Invalid trip ID format",
+        "any.required": "Trip ID is required",
+      }),
+    });
+  },
+
+  userIdSchema: () => {
+    return joi.object({
+      id: joi.string().uuid().required().messages({
+        "string.guid": "Invalid user ID format",
+        "any.required": "User ID is required",
+      }),
+    });
+  },
+
+  locationIdSchema: () => {
+    return joi.object({
+      id: joi.string().uuid().required().messages({
+        "string.guid": "Invalid location ID format",
+        "any.required": "Location ID is required",
+      }),
+    });
+  },
 };

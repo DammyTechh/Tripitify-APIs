@@ -17,7 +17,6 @@ const Trip = new EntitySchema({
   },
 
   relations: {
-    // User who created the trip
     user: {
       target: "User",
       type: "many-to-one",
@@ -55,8 +54,7 @@ const Trip = new EntitySchema({
       target: "TripFrequency",
       type: "many-to-one",
       joinColumn: { name: "trip_frequency_id" },
-      nullable: true, // optional if not all trips follow a frequency pattern
-
+      nullable: true, 
     },
 
     travellerType: {
@@ -85,7 +83,6 @@ const Trip = new EntitySchema({
       inverseSide: "trips",
     },
 
-    // ✅NEW: Trip Itineraries (one trip can have many itinerary days)
     itineraries: {
       target: "TripItinerary",
       type: "one-to-many",

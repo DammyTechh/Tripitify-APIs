@@ -25,7 +25,7 @@ const TripStatus = new EntitySchema({
     trip_status: {
       type: "varchar",
       length: 50,
-      nullable: false, // Planned, Scheduled, Ongoing, Completed,
+      nullable: false, 
     },
     description: {
       type: "varchar",
