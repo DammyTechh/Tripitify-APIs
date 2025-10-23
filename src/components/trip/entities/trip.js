@@ -12,11 +12,13 @@ const Trip = new EntitySchema({
     trip_review_text: { type: "varchar", length: 255, nullable: true },
     trip_review_star_number: { type: "int", nullable: true },
     trip_amount: { type: "double", nullable: true },
+    trip_currency: { type: "varchar", length: 10, nullable: true },
     created_at: { type: "timestamp", createDate: true },
     updated_at: { type: "timestamp", updateDate: true },
   },
 
   relations: {
+    // User who created the trip
     user: {
       target: "User",
       type: "many-to-one",
@@ -54,7 +56,8 @@ const Trip = new EntitySchema({
       target: "TripFrequency",
       type: "many-to-one",
       joinColumn: { name: "trip_frequency_id" },
-      nullable: true, 
+      nullable: true, // optional if not all trips follow a frequency pattern
+
     },
 
     travellerType: {
@@ -76,6 +79,13 @@ const Trip = new EntitySchema({
       joinColumn: { name: "trip_transportation_mode_id" },
     },
 
+    accommodationPreference: {
+      target: "AccommodationPreference",
+      type: "many-to-one",
+      joinColumn: { name: "accommodation_preference_id" },
+      onDelete: "SET NULL",
+    },
+
     interests: {
       target: "TripInterest",
       type: "many-to-many",
@@ -83,6 +93,7 @@ const Trip = new EntitySchema({
       inverseSide: "trips",
     },
 
+    // ✅NEW: Trip Itineraries (one trip can have many itinerary days)
     itineraries: {
       target: "TripItinerary",
       type: "one-to-many",

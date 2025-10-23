@@ -23,6 +23,7 @@ class TripRepository {
         "travellerType",
         "tripStatus",
         "transportationMode",
+        "accommodationPreference",
         "interests",
         "itineraries",
         "activities",
@@ -45,6 +46,10 @@ class TripRepository {
     queryBuilder.leftJoinAndSelect(
       "trip.transportationMode",
       "transportationMode"
+    );
+    queryBuilder.leftJoinAndSelect(
+      "trip.accommodationPreference",
+      "accommodationPreference"
     );
     queryBuilder.leftJoinAndSelect("trip.interests", "interests");
 
@@ -83,6 +88,7 @@ class TripRepository {
         "travellerType",
         "tripStatus",
         "transportationMode",
+        "accommodationPreference",
         "interests",
       ],
       order: { created_at: "DESC" },
@@ -100,6 +106,7 @@ class TripRepository {
         "travellerType",
         "tripStatus",
         "transportationMode",
+        "accommodationPreference",
         "interests",
       ],
       order: { created_at: "DESC" },

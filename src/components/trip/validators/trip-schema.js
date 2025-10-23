@@ -19,6 +19,9 @@ module.exports = {
       trip_amount: joi.number().min(0).optional().messages({
         "number.min": "Trip amount cannot be negative",
       }),
+      trip_currency: joi.string().max(10).optional().messages({
+        "string.max": "Currency code cannot exceed 10 characters",
+      }),
       travel_style_id: joi.string().uuid().optional().messages({
         "string.guid": "Invalid travel style ID",
       }),
@@ -36,6 +39,9 @@ module.exports = {
       }),
       trip_transportation_mode_id: joi.string().uuid().optional().messages({
         "string.guid": "Invalid transportation mode ID",
+      }),
+      accommodation_preference_id: joi.string().uuid().optional().messages({
+        "string.guid": "Invalid accommodation preference ID",
       }),
     });
   },
@@ -56,6 +62,9 @@ module.exports = {
       }),
       trip_amount: joi.number().min(0).optional().messages({
         "number.min": "Trip amount cannot be negative",
+      }),
+      trip_currency: joi.string().max(10).optional().messages({
+        "string.max": "Currency code cannot exceed 10 characters",
       }),
       trip_review_text: joi.string().max(255).optional().allow("").messages({
         "string.max": "Review text cannot exceed 255 characters",
@@ -81,6 +90,9 @@ module.exports = {
       }),
       trip_transportation_mode_id: joi.string().uuid().optional().messages({
         "string.guid": "Invalid transportation mode ID",
+      }),
+      accommodation_preference_id: joi.string().uuid().optional().messages({
+        "string.guid": "Invalid accommodation preference ID",
       }),
     });
   },

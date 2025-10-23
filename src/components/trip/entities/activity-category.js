@@ -12,15 +12,15 @@ const ActivityCategory = new EntitySchema({
     name: {
       type: 'varchar',
       length: 100,
-      nullable: false, // Name is required
-    },
+      nullable: false,
+    }, 
     created_at: {
       type: 'timestamp',
-      createDate: true, // Automatically set on insert
+      createDate: true,
     },
     updated_at: {
       type: 'timestamp',
-      updateDate: true, // Automatically updated
+      updateDate: true,
     },
   },
   relations: {

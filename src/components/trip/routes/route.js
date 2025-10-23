@@ -19,6 +19,9 @@ const router = Router();
 router.use(generalRateLimit);
 
 router.get("/traveller-types", tripController.getAllTravellerTypes);
+router.get("/travel-styles", tripController.getAllTravelStyles);
+router.get("/transportation-modes", tripController.getAllTransportationModes);
+router.get("/accommodation-preferences", tripController.getAllAccommodationPreferences);
 
 router.post(
   "/",

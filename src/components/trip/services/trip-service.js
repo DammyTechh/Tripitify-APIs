@@ -1,6 +1,9 @@
 const CustomResponse = require("../../../utils/custom-response");
 const TripRepository = require("../repositories/trip-repository");
 const TravellerTypeRepository = require("../repositories/traveller-type-repository");
+const TravelStyleRepository = require("../repositories/travel-style-repository");
+const TransportationModeRepository = require("../repositories/transportation-mode-repository");
+const AccommodationPreferenceRepository = require("../repositories/accommodation-preference-repository");
 const UserRepository = require("../../user/repositories/user-repository");
 
 class TripService extends CustomResponse {
@@ -42,6 +45,10 @@ class TripService extends CustomResponse {
 
       if (body.trip_transportation_mode_id) {
         tripData.transportationMode = { id: body.trip_transportation_mode_id };
+      }
+
+      if (body.accommodation_preference_id) {
+        tripData.accommodationPreference = { id: body.accommodation_preference_id };
       }
 
       const trip = await TripRepository.create(tripData);
@@ -113,6 +120,10 @@ class TripService extends CustomResponse {
         updateData.transportationMode = { id: body.trip_transportation_mode_id };
       }
 
+      if (body.accommodation_preference_id) {
+        updateData.accommodationPreference = { id: body.accommodation_preference_id };
+      }
+
       const updatedTrip = await TripRepository.updateById(id, updateData);
       const fullTrip = await TripRepository.findById(id);
 
@@ -177,6 +188,48 @@ class TripService extends CustomResponse {
     } catch (error) {
       console.error("Get traveller types error:", error);
       return this.response(500, "Failed to retrieve traveller types");
+    }
+  }
+
+  static async getAllTravelStyles() {
+    try {
+      const travelStyles = await TravelStyleRepository.findAll();
+      return this.response(
+        200,
+        "Travel styles retrieved successfully",
+        travelStyles
+      );
+    } catch (error) {
+      console.error("Get travel styles error:", error);
+      return this.response(500, "Failed to retrieve travel styles");
+    }
+  }
+
+  static async getAllTransportationModes() {
+    try {
+      const transportationModes = await TransportationModeRepository.findAll();
+      return this.response(
+        200,
+        "Transportation modes retrieved successfully",
+        transportationModes
+      );
+    } catch (error) {
+      console.error("Get transportation modes error:", error);
+      return this.response(500, "Failed to retrieve transportation modes");
+    }
+  }
+
+  static async getAllAccommodationPreferences() {
+    try {
+      const accommodationPreferences = await AccommodationPreferenceRepository.findAll();
+      return this.response(
+        200,
+        "Accommodation preferences retrieved successfully",
+        accommodationPreferences
+      );
+    } catch (error) {
+      console.error("Get accommodation preferences error:", error);
+      return this.response(500, "Failed to retrieve accommodation preferences");
     }
   }
 }

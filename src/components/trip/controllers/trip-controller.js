@@ -103,6 +103,39 @@ class TripController {
       return response(res, 500, "Something went wrong");
     }
   }
+
+  static async getAllTravelStyles(req, res) {
+    try {
+      const { statusCode, message, data } =
+        await TripService.getAllTravelStyles();
+      return response(res, statusCode, message, data);
+    } catch (error) {
+      console.error("Get travel styles controller error:", error);
+      return response(res, 500, "Something went wrong");
+    }
+  }
+
+  static async getAllTransportationModes(req, res) {
+    try {
+      const { statusCode, message, data } =
+        await TripService.getAllTransportationModes();
+      return response(res, statusCode, message, data);
+    } catch (error) {
+      console.error("Get transportation modes controller error:", error);
+      return response(res, 500, "Something went wrong");
+    }
+  }
+
+  static async getAllAccommodationPreferences(req, res) {
+    try {
+      const { statusCode, message, data } =
+        await TripService.getAllAccommodationPreferences();
+      return response(res, statusCode, message, data);
+    } catch (error) {
+      console.error("Get accommodation preferences controller error:", error);
+      return response(res, 500, "Something went wrong");
+    }
+  }
 }
 
 module.exports = TripController;
