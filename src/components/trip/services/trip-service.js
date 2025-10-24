@@ -25,7 +25,7 @@ class TripService extends CustomResponse {
       };
 
       if (body.travel_style_id) {
-        tripData.travelStyle = { id: body.travel_style_id };
+        tripData.travel_style = { id: body.travel_style_id };
       }
 
       if (body.location_id) {
@@ -33,23 +33,23 @@ class TripService extends CustomResponse {
       }
 
       if (body.trip_frequency_id) {
-        tripData.tripFrequency = { id: body.trip_frequency_id };
+        tripData.trip_frequency = { id: body.trip_frequency_id };
       }
 
       if (body.traveller_type_id) {
-        tripData.travellerType = { id: body.traveller_type_id };
+        tripData.traveller_type = { id: body.traveller_type_id };
       }
 
       if (body.trip_status_id) {
-        tripData.tripStatus = { id: body.trip_status_id };
+        tripData.trip_status = { id: body.trip_status_id };
       }
 
       if (body.trip_transportation_mode_id) {
-        tripData.transportationMode = { id: body.trip_transportation_mode_id };
+        tripData.transportation_mode = { id: body.trip_transportation_mode_id };
       }
 
       if (body.accommodation_preference_id) {
-        tripData.accommodationPreference = { id: body.accommodation_preference_id };
+        tripData.accommodation_preference = { id: body.accommodation_preference_id };
       }
 
       const trip = await TripRepository.create(tripData);
@@ -98,7 +98,7 @@ class TripService extends CustomResponse {
       const updateData = { ...body };
 
       if (body.travel_style_id) {
-        updateData.travelStyle = { id: body.travel_style_id };
+        updateData.travel_style = { id: body.travel_style_id };
       }
 
       if (body.location_id) {
@@ -106,23 +106,23 @@ class TripService extends CustomResponse {
       }
 
       if (body.trip_frequency_id) {
-        updateData.tripFrequency = { id: body.trip_frequency_id };
+        updateData.trip_frequency = { id: body.trip_frequency_id };
       }
 
       if (body.traveller_type_id) {
-        updateData.travellerType = { id: body.traveller_type_id };
+        updateData.traveller_type = { id: body.traveller_type_id };
       }
 
       if (body.trip_status_id) {
-        updateData.tripStatus = { id: body.trip_status_id };
+        updateData.trip_status = { id: body.trip_status_id };
       }
 
       if (body.trip_transportation_mode_id) {
-        updateData.transportationMode = { id: body.trip_transportation_mode_id };
+        updateData.transportation_mode = { id: body.trip_transportation_mode_id };
       }
 
       if (body.accommodation_preference_id) {
-        updateData.accommodationPreference = { id: body.accommodation_preference_id };
+        updateData.accommodation_preference = { id: body.accommodation_preference_id };
       }
 
       const updatedTrip = await TripRepository.updateById(id, updateData);
@@ -208,11 +208,11 @@ class TripService extends CustomResponse {
 
   static async getAllTransportationModes() {
     try {
-      const transportationModes = await TransportationModeRepository.findAll();
+      const transportation_modes = await TransportationModeRepository.findAll();
       return this.response(
         200,
         "Transportation modes retrieved successfully",
-        transportationModes
+        transportation_modes
       );
     } catch (error) {
       console.error("Get transportation modes error:", error);
@@ -222,11 +222,11 @@ class TripService extends CustomResponse {
 
   static async getAllAccommodationPreferences() {
     try {
-      const accommodationPreferences = await AccommodationPreferenceRepository.findAll();
+      const accommodation_preferences = await AccommodationPreferenceRepository.findAll();
       return this.response(
         200,
         "Accommodation preferences retrieved successfully",
-        accommodationPreferences
+        accommodation_preferences
       );
     } catch (error) {
       console.error("Get accommodation preferences error:", error);

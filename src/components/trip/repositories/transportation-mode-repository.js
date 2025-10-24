@@ -1,8 +1,8 @@
 const { AppDataSource } = require("../../../config/database");
-const { TripTransportationMode } = require("../entities/trip-transportation-mode");
+const { trip_transportation_mode } = require("../entities/trip-transportation-mode");
 
 class TransportationModeRepository {
-  _repository = AppDataSource.getRepository(TripTransportationMode);
+  _repository = AppDataSource.getRepository(trip_transportation_mode);
 
   async findAll() {
     return await this._repository.find({

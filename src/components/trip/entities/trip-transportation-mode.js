@@ -1,7 +1,7 @@
 const { EntitySchema } = require('typeorm');
 
-const TripTransportationMode = new EntitySchema({
-  name: 'TripTransportationMode',
+const trip_transportation_mode = new EntitySchema({
+  name: 'trip_transportation_mode',
   tableName: 'trip_transportation_mode',
   columns: {
     id: { type: 'uuid', primary: true, generated: 'uuid' },
@@ -11,18 +11,18 @@ const TripTransportationMode = new EntitySchema({
     created_by: { type: 'uuid', nullable: true },
   },
   relations: {
-    createdBy: {
-      target: 'User',
+    created_by_user: {
+      target: 'user',
       type: 'many-to-one',
       joinColumn: { name: 'created_by' },
       nullable: true,
     },
     trips: {
       type: 'one-to-many',
-      target: 'Trip',
-      inverseSide: 'transportationMode',
+      target: 'trip',
+      inverseSide: 'transportation_mode',
     },
   },
 });
 
-module.exports = { TripTransportationMode };
+module.exports = { trip_transportation_mode };

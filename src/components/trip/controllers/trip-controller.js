@@ -118,7 +118,7 @@ class TripController {
   static async getAllTransportationModes(req, res) {
     try {
       const { statusCode, message, data } =
-        await TripService.getAllTransportationModes();
+        await TripService.getAllTransportation_modes();
       return response(res, statusCode, message, data);
     } catch (error) {
       console.error("Get transportation modes controller error:", error);
@@ -129,7 +129,7 @@ class TripController {
   static async getAllAccommodationPreferences(req, res) {
     try {
       const { statusCode, message, data } =
-        await TripService.getAllAccommodationPreferences();
+        await TripService.getAllAccommodation_preferences();
       return response(res, statusCode, message, data);
     } catch (error) {
       console.error("Get accommodation preferences controller error:", error);

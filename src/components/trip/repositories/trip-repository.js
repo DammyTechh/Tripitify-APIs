@@ -22,8 +22,8 @@ class TripRepository {
         "tripFrequency",
         "travellerType",
         "tripStatus",
-        "transportationMode",
-        "accommodationPreference",
+        "transportation_mode",
+        "accommodation_preference",
         "interests",
         "itineraries",
         "activities",
@@ -43,32 +43,20 @@ class TripRepository {
     queryBuilder.leftJoinAndSelect("trip.tripFrequency", "tripFrequency");
     queryBuilder.leftJoinAndSelect("trip.travellerType", "travellerType");
     queryBuilder.leftJoinAndSelect("trip.tripStatus", "tripStatus");
-    queryBuilder.leftJoinAndSelect(
-      "trip.transportationMode",
-      "transportationMode"
-    );
-    queryBuilder.leftJoinAndSelect(
-      "trip.accommodationPreference",
-      "accommodationPreference"
-    );
+    queryBuilder.leftJoinAndSelect("trip.transportation_mode", "transportation_mode");
+    queryBuilder.leftJoinAndSelect("trip.accommodation_preference", "accommodation_preference");
     queryBuilder.leftJoinAndSelect("trip.interests", "interests");
 
     if (filters.user_id) {
-      queryBuilder.andWhere("trip.user_id = :user_id", {
-        user_id: filters.user_id,
-      });
+      queryBuilder.andWhere("trip.user_id = :user_id", { user_id: filters.user_id });
     }
 
     if (filters.location_id) {
-      queryBuilder.andWhere("trip.location_id = :location_id", {
-        location_id: filters.location_id,
-      });
+      queryBuilder.andWhere("trip.location_id = :location_id", { location_id: filters.location_id });
     }
 
     if (filters.status_id) {
-      queryBuilder.andWhere("trip.trip_status_id = :status_id", {
-        status_id: filters.status_id,
-      });
+      queryBuilder.andWhere("trip.trip_status_id = :status_id", { status_id: filters.status_id });
     }
 
     queryBuilder.orderBy("trip.created_at", "DESC");
@@ -87,8 +75,8 @@ class TripRepository {
         "tripFrequency",
         "travellerType",
         "tripStatus",
-        "transportationMode",
-        "accommodationPreference",
+        "transportation_mode",
+        "accommodation_preference",
         "interests",
       ],
       order: { created_at: "DESC" },
@@ -105,8 +93,8 @@ class TripRepository {
         "tripFrequency",
         "travellerType",
         "tripStatus",
-        "transportationMode",
-        "accommodationPreference",
+        "transportation_mode",
+        "accommodation_preference",
         "interests",
       ],
       order: { created_at: "DESC" },
