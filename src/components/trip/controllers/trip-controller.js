@@ -35,7 +35,7 @@ class TripController {
   static async getTripById(req, res) {
     try {
       const { statusCode, message, data } = await TripService.getTripById(
-        req.params.id
+        req.params.trip_id
       );
       return response(res, statusCode, message, data);
     } catch (error) {
@@ -47,7 +47,7 @@ class TripController {
   static async updateTrip(req, res) {
     try {
       const { statusCode, message, data } = await TripService.updateTrip(
-        req.params.id,
+        req.params.trip_id,
         req.user.user_id,
         req.body
       );
@@ -61,7 +61,7 @@ class TripController {
   static async deleteTrip(req, res) {
     try {
       const { statusCode, message, data } = await TripService.deleteTrip(
-        req.params.id,
+        req.params.trip_id,
         req.user.user_id
       );
       return response(res, statusCode, message, data);
@@ -74,7 +74,7 @@ class TripController {
   static async getTripsByUserId(req, res) {
     try {
       const { statusCode, message, data } =
-        await TripService.getTripsByUserId(req.params.id);
+        await TripService.getTripsByUserId(req.params.user_id);
       return response(res, statusCode, message, data);
     } catch (error) {
       console.error("Get user trips controller error:", error);
@@ -85,7 +85,7 @@ class TripController {
   static async getTripsByLocationId(req, res) {
     try {
       const { statusCode, message, data } =
-        await TripService.getTripsByLocationId(req.params.id);
+        await TripService.getTripsByLocationId(req.params.location_id);
       return response(res, statusCode, message, data);
     } catch (error) {
       console.error("Get location trips controller error:", error);
@@ -133,6 +133,17 @@ class TripController {
       return response(res, statusCode, message, data);
     } catch (error) {
       console.error("Get accommodation preferences controller error:", error);
+      return response(res, 500, "Something went wrong");
+    }
+  }
+
+  static async getAllInterests(req, res) {
+    try {
+      const { statusCode, message, data } =
+        await TripService.getAllInterests();
+      return response(res, statusCode, message, data);
+    } catch (error) {
+      console.error("Get interests controller error:", error);
       return response(res, 500, "Something went wrong");
     }
   }

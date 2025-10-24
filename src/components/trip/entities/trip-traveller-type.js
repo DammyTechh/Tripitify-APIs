@@ -8,7 +8,7 @@ const TripTravellerType = new EntitySchema({
     name: {
       type: "varchar",
       length: 100,
-      nullable: false, 
+      nullable: false, // e.g., "Solo", "Couple", "Family", "Group"
     },
     description: {
       type: "varchar",

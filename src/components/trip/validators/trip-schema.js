@@ -99,7 +99,7 @@ module.exports = {
 
   tripIdSchema: () => {
     return joi.object({
-      id: joi.string().uuid().required().messages({
+      trip_id: joi.string().uuid().required().messages({
         "string.guid": "Invalid trip ID format",
         "any.required": "Trip ID is required",
       }),
@@ -108,7 +108,7 @@ module.exports = {
 
   userIdSchema: () => {
     return joi.object({
-      id: joi.string().uuid().required().messages({
+      user_id: joi.string().uuid().required().messages({
         "string.guid": "Invalid user ID format",
         "any.required": "User ID is required",
       }),
@@ -117,7 +117,7 @@ module.exports = {
 
   locationIdSchema: () => {
     return joi.object({
-      id: joi.string().uuid().required().messages({
+      location_id: joi.string().uuid().required().messages({
         "string.guid": "Invalid location ID format",
         "any.required": "Location ID is required",
       }),

@@ -54,14 +54,14 @@ const User = new EntitySchema({
       type: "datetime",
       nullable: true,
     },
-    
+    // Step-based onboarding
     onboarding_step: {
       type: "int",
-      default: OnboardingSteps.EMAIL_SUBMITTED, 
+      default: OnboardingSteps.EMAIL_SUBMITTED, // 0 = email submitted, 1 = profile, 2 = interests, 3 = preferences, etc.
     },
     is_onboarded: {
       type: "boolean",
-      default: false, 
+      default: false, // set to true when onboarding_step reaches final step
     },
 
     travel_frequency: {
@@ -77,12 +77,12 @@ const User = new EntitySchema({
     budget_min: {
       type: "int",
       nullable: true,
-      default: 0, 
+      default: 0, // optional default
     },
     budget_max: {
       type: "int",
       nullable: true,
-      default: 0, 
+      default: 0, // optional default
     },
     budget_currency: {
       type: "varchar",

@@ -11,7 +11,7 @@ const router = Router();
 router.use(generalRateLimit);
 
 router.get(
-  "/:id/trips",
+  "/:location_id/trips",
   validate(locationIdSchema(), "params"),
   tripController.getTripsByLocationId
 );

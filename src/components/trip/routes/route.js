@@ -22,6 +22,7 @@ router.get("/traveller-types", tripController.getAllTravellerTypes);
 router.get("/travel-styles", tripController.getAllTravelStyles);
 router.get("/transportation-modes", tripController.getAllTransportationModes);
 router.get("/accommodation-preferences", tripController.getAllAccommodationPreferences);
+router.get("/interests", tripController.getAllInterests);
 
 router.post(
   "/",
@@ -34,13 +35,13 @@ router.post(
 router.get("/", tripController.getAllTrips);
 
 router.get(
-  "/:id",
+  "/:trip_id",
   validate(tripIdSchema(), "params"),
   tripController.getTripById
 );
 
 router.patch(
-  "/:id",
+  "/:trip_id",
   validate(tokenSchema(), "headers"),
   guard,
   validate(tripIdSchema(), "params"),
@@ -49,7 +50,7 @@ router.patch(
 );
 
 router.delete(
-  "/:id",
+  "/:trip_id",
   validate(tokenSchema(), "headers"),
   guard,
   validate(tripIdSchema(), "params"),

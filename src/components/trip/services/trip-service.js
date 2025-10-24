@@ -4,6 +4,7 @@ const TravellerTypeRepository = require("../repositories/traveller-type-reposito
 const TravelStyleRepository = require("../repositories/travel-style-repository");
 const TransportationModeRepository = require("../repositories/transportation-mode-repository");
 const AccommodationPreferenceRepository = require("../repositories/accommodation-preference-repository");
+const InterestRepository = require("../repositories/interest-repository");
 const UserRepository = require("../../user/repositories/user-repository");
 
 class TripService extends CustomResponse {
@@ -230,6 +231,20 @@ class TripService extends CustomResponse {
     } catch (error) {
       console.error("Get accommodation preferences error:", error);
       return this.response(500, "Failed to retrieve accommodation preferences");
+    }
+  }
+
+  static async getAllInterests() {
+    try {
+      const interests = await InterestRepository.findAll();
+      return this.response(
+        200,
+        "Interests retrieved successfully",
+        interests
+      );
+    } catch (error) {
+      console.error("Get interests error:", error);
+      return this.response(500, "Failed to retrieve interests");
     }
   }
 }
