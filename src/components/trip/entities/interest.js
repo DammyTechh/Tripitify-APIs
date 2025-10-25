@@ -22,12 +22,12 @@ const Interest = new EntitySchema({
     updated_at: { type: "timestamp", updateDate: true },
   },
    relations: {
-    userInterests: {
+    user_interests: {
       type: "one-to-many",
       target: "UserInterest",
       inverseSide: "interest",
     },
-    tripInterests: {
+    trip_interests: {
       type: "one-to-many",
       target: "TripInterest",
       inverseSide: "interest",

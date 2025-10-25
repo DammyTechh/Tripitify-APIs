@@ -15,7 +15,7 @@ const TripFrequency = new EntitySchema({
     trips: {
       type: "one-to-many",
       target: "Trip",
-      inverseSide: "tripFrequency",
+      inverseSide: "trip_frequency",
     },
   },
 });

@@ -179,14 +179,14 @@
 
 /**
  * @swagger
- * /api/trips/{id}:
+ * /api/trips/{trip_id}:
  *   get:
  *     summary: Get trip by ID
  *     description: Retrieve detailed information about a specific trip
  *     tags: [Trips]
  *     parameters:
  *       - in: path
- *         name: id
+ *         name: trip_id
  *         required: true
  *         schema:
  *           type: string
@@ -216,7 +216,7 @@
 
 /**
  * @swagger
- * /api/trips/{id}:
+ * /api/trips/{trip_id}:
  *   patch:
  *     summary: Update a trip
  *     description: Update an existing trip (only the trip owner can update)
@@ -225,7 +225,7 @@
  *       - bearerAuth: []
  *     parameters:
  *       - in: path
- *         name: id
+ *         name: trip_id
  *         required: true
  *         schema:
  *           type: string
@@ -291,7 +291,7 @@
 
 /**
  * @swagger
- * /api/trips/{id}:
+ * /api/trips/{trip_id}:
  *   delete:
  *     summary: Delete a trip
  *     description: Delete a trip (only the trip owner can delete)
@@ -300,7 +300,7 @@
  *       - bearerAuth: []
  *     parameters:
  *       - in: path
- *         name: id
+ *         name: trip_id
  *         required: true
  *         schema:
  *           type: string
@@ -321,14 +321,14 @@
 
 /**
  * @swagger
- * /api/users/{id}/trips:
+ * /api/users/{user_id}/trips:
  *   get:
  *     summary: Get trips by user ID
  *     description: Retrieve all trips created by a specific user
  *     tags: [Trips]
  *     parameters:
  *       - in: path
- *         name: id
+ *         name: user_id
  *         required: true
  *         schema:
  *           type: string
@@ -358,14 +358,14 @@
 
 /**
  * @swagger
- * /api/locations/{id}/trips:
+ * /api/locations/{location_id}/trips:
  *   get:
  *     summary: Get trips by location ID
  *     description: Retrieve all trips for a specific location
  *     tags: [Trips]
  *     parameters:
  *       - in: path
- *         name: id
+ *         name: location_id
  *         required: true
  *         schema:
  *           type: string
@@ -385,6 +385,122 @@
  *                 message:
  *                   type: string
  *                   example: Location trips retrieved successfully
+ *                 data:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *       500:
+ *         description: Server error
+ */
+
+/**
+ * @swagger
+ * /api/trips/travel-styles:
+ *   get:
+ *     summary: Get all travel styles
+ *     description: Retrieve list of all available travel styles (Budget-Friendly, Comfortable, Luxury, Adventure)
+ *     tags: [Trips]
+ *     responses:
+ *       200:
+ *         description: Travel styles retrieved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 status:
+ *                   type: string
+ *                   example: success
+ *                 message:
+ *                   type: string
+ *                   example: Travel styles retrieved successfully
+ *                 data:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *       500:
+ *         description: Server error
+ */
+
+/**
+ * @swagger
+ * /api/trips/transportation-modes:
+ *   get:
+ *     summary: Get all transportation modes
+ *     description: Retrieve list of all available transportation modes (Flight, Car, Train, Bus)
+ *     tags: [Trips]
+ *     responses:
+ *       200:
+ *         description: Transportation modes retrieved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 status:
+ *                   type: string
+ *                   example: success
+ *                 message:
+ *                   type: string
+ *                   example: Transportation modes retrieved successfully
+ *                 data:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *       500:
+ *         description: Server error
+ */
+
+/**
+ * @swagger
+ * /api/trips/accommodation-preferences:
+ *   get:
+ *     summary: Get all accommodation preferences
+ *     description: Retrieve list of all available accommodation preferences (Hotel, Apartment, Hostel, Luxury Resort)
+ *     tags: [Trips]
+ *     responses:
+ *       200:
+ *         description: Accommodation preferences retrieved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 status:
+ *                   type: string
+ *                   example: success
+ *                 message:
+ *                   type: string
+ *                   example: Accommodation preferences retrieved successfully
+ *                 data:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *       500:
+ *         description: Server error
+ */
+
+/**
+ * @swagger
+ * /api/trips/interests:
+ *   get:
+ *     summary: Get all interests
+ *     description: Retrieve list of all available interests/hobbies for both user onboarding and trip creation
+ *     tags: [Trips]
+ *     responses:
+ *       200:
+ *         description: Interests retrieved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 status:
+ *                   type: string
+ *                   example: success
+ *                 message:
+ *                   type: string
+ *                   example: Interests retrieved successfully
  *                 data:
  *                   type: array
  *                   items:

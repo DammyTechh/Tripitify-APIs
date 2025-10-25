@@ -22,7 +22,7 @@ const TripTravellerType = new EntitySchema({
     trips: {
       target: "Trip",
       type: "one-to-many",
-      inverseSide: "travellerType",
+      inverseSide: "traveller_type",
     },
   },
 });

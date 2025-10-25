@@ -14,7 +14,7 @@ const AccommodationPreference = new EntitySchema({
     trips: {
       type: "one-to-many",
       target: "Trip",
-      inverseSide: "accommodationPreference",
+      inverseSide: "accommodation_preference",
     },
   },
 });

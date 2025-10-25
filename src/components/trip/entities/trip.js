@@ -1,7 +1,7 @@
 const { EntitySchema } = require("typeorm");
 
-const trip = new EntitySchema({
-  name: "trip",
+const Trip = new EntitySchema({
+  name: "Trip",
   tableName: "trip",
   columns: {
     id: { type: "uuid", primary: true, generated: "uuid" },
@@ -18,94 +18,101 @@ const trip = new EntitySchema({
   },
 
   relations: {
+    // User who created the trip
     user: {
-      target: "user",
+      target: "User",
       type: "many-to-one",
       joinColumn: { name: "user_id" },
       onDelete: "CASCADE",
     },
 
     travel_style: {
-      target: "travel_style",
+      target: "TravelStyle",
       type: "many-to-one",
       joinColumn: { name: "travel_style_id" },
       onDelete: "SET NULL",
     },
 
     planned_by_role: {
-      target: "user_role",
+      target: "UserRole",
       type: "many-to-one",
       joinColumn: { name: "planned_by_role_id" },
       nullable: true,
     },
 
     location: {
-      target: "trip_location",
+      target: "TripLocation",
       type: "many-to-one",
       joinColumn: { name: "location_id" },
       onDelete: "SET NULL",
       inverseSide: "trips",
     },
 
+    
+    
+    
+
     trip_frequency: {
-      target: "trip_frequency",
+      target: "TripFrequency",
       type: "many-to-one",
       joinColumn: { name: "trip_frequency_id" },
-      nullable: true,
+      nullable: true, // optional if not all trips follow a frequency pattern
+
     },
 
     traveller_type: {
-      target: "trip_traveller_type",
+      target: "TripTravellerType",
       type: "many-to-one",
       joinColumn: { name: "traveller_type_id" },
       nullable: false,
     },
 
     trip_status: {
-      target: "trip_status",
+      target: "TripStatus",
       type: "many-to-one",
       joinColumn: { name: "trip_status_id" },
     },
 
     transportation_mode: {
-      target: "trip_transportation_mode",
+      target: "TripTransportationMode",
       type: "many-to-one",
       joinColumn: { name: "trip_transportation_mode_id" },
     },
 
     accommodation_preference: {
-      target: "accommodation_preference",
+      target: "AccommodationPreference",
       type: "many-to-one",
       joinColumn: { name: "accommodation_preference_id" },
       onDelete: "SET NULL",
     },
 
     interests: {
-      target: "trip_interest",
+      target: "TripInterest",
       type: "many-to-many",
       joinTable: { name: "trip_interest" },
       inverseSide: "trips",
     },
 
+    // ✅NEW: Trip Itineraries (one trip can have many itinerary days)
     itineraries: {
-      target: "trip_itinerary",
+      target: "TripItinerary",
       type: "one-to-many",
       inverseSide: "trip",
       cascade: true,
     },
 
     activities: {
-      target: "trip_activity",
+      target: "TripActivity",
       type: "one-to-many",
       inverseSide: "trip",
     },
 
     shares: {
-      target: "trip_share",
+      target: "TripShare",
       type: "one-to-many",
       inverseSide: "trip",
     },
   },
 });
 
-module.exports = { trip };
+module.exports = { Trip };

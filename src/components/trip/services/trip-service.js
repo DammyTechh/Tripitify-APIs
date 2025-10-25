@@ -208,11 +208,11 @@ class TripService extends CustomResponse {
 
   static async getAllTransportationModes() {
     try {
-      const transportation_modes = await TransportationModeRepository.findAll();
+      const transportationModes = await TransportationModeRepository.findAll();
       return this.response(
         200,
         "Transportation modes retrieved successfully",
-        transportation_modes
+        transportationModes
       );
     } catch (error) {
       console.error("Get transportation modes error:", error);
@@ -222,11 +222,11 @@ class TripService extends CustomResponse {
 
   static async getAllAccommodationPreferences() {
     try {
-      const accommodation_preferences = await AccommodationPreferenceRepository.findAll();
+      const accommodationPreferences = await AccommodationPreferenceRepository.findAll();
       return this.response(
         200,
         "Accommodation preferences retrieved successfully",
-        accommodation_preferences
+        accommodationPreferences
       );
     } catch (error) {
       console.error("Get accommodation preferences error:", error);

@@ -50,7 +50,7 @@ const TripActivity = new EntitySchema({
     },
 
     // Connect with TripFrequency if you want to map it to recurring days or specific patterns
-    tripFrequency: {
+    trip_frequency: {
       target: 'TripFrequency',
       type: 'many-to-one',
       joinColumn: { name: 'trip_frequency_id' },
