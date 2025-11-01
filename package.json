@@ -12,7 +12,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deploy15/Tripitify.git"
+    "url": "git+https://github.com/DammyTechh/Tripitify-APIs.git"
   },
   "keywords": [
     "tripitify",
@@ -24,9 +24,9 @@
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/deploy15/Tripitify/issues"
+    "url": "https://github.com/DammyTechh/Tripitify-APIs/issues"
   },
-  "homepage": "https://github.com/deploy15/Tripitify#readme",
+  "homepage": "https://github.com/DammyTechh/Tripitify-APIs#readme",
   "engines": {
     "node": ">=18.x",
     "npm": ">=9.x"
